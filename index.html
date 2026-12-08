@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-help-file="./assets/app/help-BzIKxzzk.js" data-abu-file="./assets/app/abu-data-B1HpUuh2.js">
+<html lang="zh-CN" data-chart-file="./assets/app/chart-renderer-DbVexAdM.js" data-help-file="./assets/app/help-Dl8klLZ3.js" data-abu-file="./assets/app/abu-data-B1HpUuh2.js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="./icon-jotbird.png?v=3">
 <link rel="icon" type="image/png" href="./icon-jotbird-32.png">
 <title>啾啾岛 Jotbird</title>
-<link rel="stylesheet" href="./styles/app-a96b9a186f70db57.css">
+<link rel="stylesheet" href="./styles/app-5b9628cb72b74168.css">
 </head>
 <body>
 <div id="phone">
@@ -54,9 +54,27 @@
 <script>
   const program = document.createElement('script');
   if (location.protocol !== 'file:') program.type = 'module';
-  program.src = './assets/app/app-BVz7gTEF.js';
+  program.src = './assets/app/app-DZoEqi1t.js';
   program.onerror = () => { document.getElementById('bootStatus').textContent='程序文件未加载，请检查上传是否完整并重新打开。' };
   document.body.append(program);
 </script>
+<template id="houseRecordForm">
+  <div style="display:flex;gap:8px;align-items:center"><input class="vt-in" id="rcDate" type="date" style="flex:1;margin-top:0"><button class="gs-chip on" id="rcT">今天</button><button class="gs-chip" id="rcY">昨天</button></div>
+  <textarea class="vt-in" id="rcText" rows="3" style="resize:none;line-height:1.6"></textarea>
+  <div class="hw-tip" id="rcTip" style="padding:6px 2px 0"></div>
+  <button class="rv-confirm" id="rcSave">记下这条</button>
+  <div class="hw-tip" style="padding:6px 2px 0">哪天的事选哪天 · 这条住在<span id="rcHouse"></span>，那天的手帐只在「岛上」那一行多个数字</div>
+</template>
+<template id="ledgerEntryForm">
+  <select class="vt-in" id="lgDirection" aria-label="收或支"><option value="expense">支出</option><option value="income">收入</option></select>
+  <div class="ledger-entry-fields">
+    <input class="vt-in" id="lgAmt" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" placeholder="¥ 金额">
+    <input class="vt-in" id="lgDate" type="date" aria-label="记账日期">
+  </div>
+  <div class="gs-chips" id="lgCats"></div>
+  <input class="vt-in" id="lgNote" placeholder="一句备注（如：打车去机场 · 不填就用类别名）">
+  <button class="rv-confirm" id="lgSave">记下这笔</button>
+  <div class="hw-tip">哪天花的选哪天——这笔会以账房小图标出现在那天的手帐里，随时可改可删</div>
+</template>
 </body>
 </html>
